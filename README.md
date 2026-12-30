@@ -28,9 +28,7 @@ No real device screenshots have been captured yet. Once tested on a physical And
 - **Red Night-Vision Mode**: Preserves dark-adapted vision during outdoor stargazing.
 - **Sighting Log & Haptic Lock**: Gentle haptic pulse when aligned within ±12° of target; one-tap logging of timestamp, azimuth, and altitude.
 
-## Design System (`ui-ux-pro-max`)
-
-The full reusable skill file is included at [`skills/ui-ux-pro-max/SKILL.md`](skills/ui-ux-pro-max/SKILL.md).
+## Design System
 
 1. **Visual Hierarchy**: Full-bleed live sky canvas, one clear headline (`Geminids Live`), one solid primary CTA, secondary controls tucked inside an expandable sheet.
 2. **Icons, Not Emojis**: Custom 24×24 outline vector family (`1.5` px stroke, rounded caps & joins) inheriting text color with `48 dp` touch targets.
@@ -79,9 +77,6 @@ GeminidsLive/
 │           └── values/
 │               ├── strings.xml
 │               └── themes.xml
-├── skills/
-│   ├── github-app-repo/SKILL.md          # Reusable GitHub repo standard
-│   └── ui-ux-pro-max/SKILL.md            # Reusable UI/UX skill
 ├── build.gradle.kts
 ├── gradle.properties
 ├── settings.gradle.kts

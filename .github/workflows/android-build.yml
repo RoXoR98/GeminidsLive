@@ -42,8 +42,6 @@ jobs:
         run: |
           mkdir -p dist
           cp app/build/outputs/apk/debug/app-debug.apk dist/GeminidsLive.apk
-          cp skills/ui-ux-pro-max/SKILL.md dist/ui-ux-pro-max-SKILL.md
-          cp skills/github-app-repo/SKILL.md dist/github-app-repo-SKILL.md
           zip -r dist/GeminidsLive-github-repo.zip . -x ".git/*" ".gradle/*" "build/*" "app/build/*" "dist/*" "local.properties"
 
       - name: Upload APK artifact
