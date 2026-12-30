@@ -26,6 +26,7 @@ import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.geminids.live.astronomy.HorizontalCoord
 import com.geminids.live.astronomy.SkyMath
 import com.geminids.live.ui.theme.LocalPalette
@@ -108,7 +109,6 @@ fun SkyTrackerCanvas(
 
     val labelPaint = remember {
         Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            textSize = 30f
             typeface = Typeface.create(Typeface.SANS_SERIF, Typeface.NORMAL)
             textAlign = Paint.Align.CENTER
         }
@@ -116,7 +116,6 @@ fun SkyTrackerCanvas(
 
     val smallLabelPaint = remember {
         Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            textSize = 26f
             typeface = Typeface.create(Typeface.SANS_SERIF, Typeface.NORMAL)
             textAlign = Paint.Align.CENTER
         }
@@ -135,6 +134,9 @@ fun SkyTrackerCanvas(
                 }
             }
     ) {
+        // Canvas text follows the type scale and the system font size
+        labelPaint.textSize = 14.sp.toPx()
+        smallLabelPaint.textSize = 12.sp.toPx()
         labelPaint.color = palette.textSecondary.toArgb()
         smallLabelPaint.color = palette.textSecondary.copy(alpha = 0.8f).toArgb()
 

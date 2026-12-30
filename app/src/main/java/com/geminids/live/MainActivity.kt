@@ -26,6 +26,8 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -56,6 +58,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -78,6 +81,7 @@ import com.geminids.live.ui.theme.Radii
 import com.geminids.live.ui.theme.Space
 import com.geminids.live.ui.theme.StandardPalette
 import kotlinx.coroutines.delay
+import kotlin.math.abs
 import kotlin.math.roundToInt
 
 class MainActivity : ComponentActivity() {
@@ -364,7 +368,7 @@ private fun GeminidsLiveApp(
                 verticalArrangement = Arrangement.spacedBy(Space.xs)
             ) {
                 LiquidGlassSurface(
-                    cornerRadius = Radii.outer,
+                    cornerRadius = Radii.sheet,
                     modifier = Modifier.fillMaxWidth()
                 ) {
                     Column(
@@ -373,28 +377,29 @@ private fun GeminidsLiveApp(
                             .padding(Space.sm),
                         verticalArrangement = Arrangement.spacedBy(Space.sm)
                     ) {
-                        // Primary telemetry row (Azimuth, Altitude, Rate)
+                        // 1. The headline answers the main task: where to look
                         Row(
                             modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.SpaceBetween,
+                            horizontalArrangement = Arrangement.spacedBy(Space.sm),
                             verticalAlignment = Alignment.CenterVertically
                         ) {
-                            TelemetryItem(
-                                label = if (targetMode == TargetMode.OPTIMUM) "BEST AZ" else "RAD AZ",
-                                value = "${activeTarget.azimuthDeg.roundToInt()}° ${SkyMath.compassCardinal(activeTarget.azimuthDeg)}",
-                                accent = isLocked
-                            )
-                            TelemetryItem(
-                                label = "ANGLE",
-                                value = "${activeTarget.altitudeDeg.roundToInt()}°",
-                                accent = isLocked
-                            )
-                            TelemetryItem(
-                                label = "EST / HR",
-                                value = "${snapshot.expectedRate}",
-                                accent = true
-                            )
-                            // Expand / collapse progressive disclosure sheet
+                            Column(modifier = Modifier.weight(1f)) {
+                                Text(
+                                    text = if (targetMode == TargetMode.OPTIMUM) "Best viewing patch" else "Meteor radiant",
+                                    style = AppType.caption,
+                                    color = palette.textSecondary
+                                )
+                                Text(
+                                    text = if (isLocked) {
+                                        "On target"
+                                    } else {
+                                        "Turn ${SkyMath.bearingLabel(azDelta)} · Tilt ${SkyMath.elevationLabel(altDelta)}"
+                                    },
+                                    style = AppType.title.tabular(),
+                                    color = if (isLocked) palette.accent else palette.textPrimary,
+                                    maxLines = 2
+                                )
+                            }
                             Box(
                                 modifier = Modifier
                                     .size(Radii.touchMin)
@@ -415,28 +420,36 @@ private fun GeminidsLiveApp(
                             }
                         }
 
-                        // Direction guidance cue line
+                        // 2. Supporting facts, equal columns
                         Row(
                             modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.SpaceBetween,
-                            verticalAlignment = Alignment.CenterVertically
+                            horizontalArrangement = Arrangement.spacedBy(Space.sm)
                         ) {
-                            Text(
-                                text = if (isLocked) {
-                                    "Aligned to ${if (targetMode == TargetMode.OPTIMUM) "optimum viewing zone" else "radiant core"}"
-                                } else {
-                                    "Turn ${SkyMath.bearingLabel(azDelta)} · Tilt ${SkyMath.elevationLabel(altDelta)}"
-                                },
-                                style = AppType.body.tabular(),
-                                color = if (isLocked) palette.accent else palette.textSecondary,
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
+                            TelemetryItem(
+                                label = "Direction",
+                                value = "${activeTarget.azimuthDeg.roundToInt()}° ${SkyMath.compassCardinal(activeTarget.azimuthDeg)}",
+                                accent = false,
                                 modifier = Modifier.weight(1f)
                             )
+                            TelemetryItem(
+                                label = "Height",
+                                value = "${activeTarget.altitudeDeg.roundToInt()}°",
+                                accent = false,
+                                modifier = Modifier.weight(1f)
+                            )
+                            TelemetryItem(
+                                label = "Est. per hour",
+                                value = "${snapshot.expectedRate}",
+                                accent = true,
+                                modifier = Modifier.weight(1f)
+                            )
+                        }
+
+                        if (useLiveClock && abs(nowMs - SkyMath.PEAK_BEST_UTC_MS) > 48 * 3_600_000L) {
                             Text(
-                                text = "ZHR ${snapshot.idealZhr}",
-                                style = AppType.caption.tabular(),
-                                color = palette.textSecondary
+                                text = "Simulated rate: today is outside the peak week",
+                                style = AppType.caption,
+                                color = palette.accent
                             )
                         }
 
@@ -449,6 +462,7 @@ private fun GeminidsLiveApp(
                             Column(
                                 modifier = Modifier
                                     .fillMaxWidth()
+                                    .heightIn(max = (LocalConfiguration.current.screenHeightDp * 0.36f).dp)
                                     .verticalScroll(rememberScrollState()),
                                 verticalArrangement = Arrangement.spacedBy(Space.sm)
                             ) {
@@ -484,6 +498,12 @@ private fun GeminidsLiveApp(
                                     )
                                 }
 
+                                Text(
+                                    text = "Ideal dark-sky rate (ZHR): ${snapshot.idealZhr}",
+                                    style = AppType.caption.tabular(),
+                                    color = palette.textSecondary
+                                )
+
                                 // Night forecast timeline scrubber
                                 Column(verticalArrangement = Arrangement.spacedBy(Space.xs)) {
                                     Row(
@@ -506,7 +526,9 @@ private fun GeminidsLiveApp(
                                                     useLiveClock = !useLiveClock
                                                     nowMs = System.currentTimeMillis()
                                                 }
-                                                .padding(horizontal = Space.xs, vertical = Space.xs)
+                                                .heightIn(min = Radii.touchMin)
+                                                .wrapContentHeight(Alignment.CenterVertically)
+                                                .padding(horizontal = Space.sm)
                                         )
                                     }
 
@@ -684,10 +706,11 @@ private fun GeminidsLiveApp(
 private fun TelemetryItem(
     label: String,
     value: String,
-    accent: Boolean
+    accent: Boolean,
+    modifier: Modifier = Modifier
 ) {
     val palette = LocalPalette.current
-    Column(verticalArrangement = Arrangement.spacedBy(0.dp)) {
+    Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(0.dp)) {
         Text(
             text = label,
             style = AppType.caption,

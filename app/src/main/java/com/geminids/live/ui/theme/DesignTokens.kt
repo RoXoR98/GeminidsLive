@@ -25,6 +25,7 @@ object Space {
  */
 object Radii {
     val outer = 24.dp
+    val sheet = 32.dp // sheet padding 16 + inner 16
     val inner = 16.dp
     val pill = 24.dp
     val touchMin = 48.dp
@@ -56,7 +57,7 @@ data class SemanticPalette(
 val StandardPalette = SemanticPalette(
     surface = Color(0xFF090A0D),
     surfaceElevated = Color(0xFF14161C),
-    glassFill = Color(0xB814161C),
+    glassFill = Color(0xEB14161C),
     glassRimTop = Color(0x42F2F4F8),
     glassRimBottom = Color(0x14F2F4F8),
     specular = Color(0x2EF2F4F8),
@@ -73,16 +74,16 @@ val StandardPalette = SemanticPalette(
 val NightVisionPalette = SemanticPalette(
     surface = Color(0xFF080202),
     surfaceElevated = Color(0xFF160505),
-    glassFill = Color(0xBD180606),
+    glassFill = Color(0xEB180606),
     glassRimTop = Color(0x40D94A4A),
     glassRimBottom = Color(0x14D94A4A),
     specular = Color(0x29D94A4A),
     border = Color(0xFF3E1414),
-    textPrimary = Color(0xFFEC7A7A),
-    textSecondary = Color(0xFFA85454),
-    accent = Color(0xFFE04242),
+    textPrimary = Color(0xFFF59090),
+    textSecondary = Color(0xFFC96A6A),
+    accent = Color(0xFFF25A5A),
     onAccent = Color(0xFF080202),
-    starPrimary = Color(0xFFEC7A7A),
+    starPrimary = Color(0xFFF59090),
     starMuted = Color(0xFF7A2D2D),
     isNightVision = true
 )
