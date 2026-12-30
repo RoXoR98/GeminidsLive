@@ -1,6 +1,7 @@
 # Changelog
 
 ## 2.1.0
+- Fixed the CI build: removed the SDK setup step that requested a retired package.
 - Redesigned bottom sheet: pointing guidance is now the headline, with three equal facts below.
 - Expanded details are height limited so they scroll instead of pushing off screen.
 - More opaque glass and brighter night-vision text for readable contrast.
