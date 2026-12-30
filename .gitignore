@@ -1,0 +1,27 @@
+# Gradle & Build outputs
+.gradle/
+build/
+app/build/
+out/
+
+# Local SDK configuration
+local.properties
+
+# Android Studio / IntelliJ
+.idea/
+*.iml
+*.ipr
+*.iws
+.navigation/
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Signing keys (never commit secrets)
+*.jks
+*.keystore
+
+# OS / Misc
+.DS_Store
+Thumbs.db
+*.log
