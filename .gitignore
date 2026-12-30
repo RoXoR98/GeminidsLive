@@ -25,3 +25,11 @@ captures/
 .DS_Store
 Thumbs.db
 *.log
+
+# Packages and secrets
+*.apk
+*.aab
+*.zip
+.env
+*.pem
+*.p12

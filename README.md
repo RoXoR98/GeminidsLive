@@ -35,7 +35,41 @@ No real device screenshots have been captured yet. Once tested on a physical And
 3. **Color Usage (60-30-10)**: Obsidian neutral surface (`60%`), neutral glass/text/border (`30%`), single star-gold accent `#F5B73B` (`10%`) reserved for CTA, active states, and key data.
 4. **8-Point Spacing**: Strictly `8`, `16`, `24`, `32`, `48 dp` tokens with uniform `16 dp` screen margins.
 5. **Type Scale**: Four styles (`Title`, `Headline`, `Body`, `Caption`), one typeface, two weights (`400`, `500`), line heights `1.21–1.43`, tabular numerals for telemetry.
-6. **Liquid Glass**: Applied to the floating layer only — translucent tint, edge-refraction border rim, top specular highlight, concentric radii (`24 dp` / `16 dp`), zero drop shadows, solid primary CTA at WCAG AAA contrast.
+6. **Liquid Glass**: Applied to the floating layer only — mostly opaque tint (no background blur; refraction is only approximated), edge-refraction border rim, top specular highlight, concentric radii (`32 dp` sheet, `24 dp` controls, `16 dp` inner), zero drop shadows, solid primary CTA with high contrast.
+
+## Compatibility
+
+| Item | Support |
+| :--- | :--- |
+| Android | 8.0 (API 26) or newer; targets API 35 |
+| Orientation | Portrait |
+| Compass / motion sensors | Optional; drag the sky to pan without them |
+| GPS | Optional; defaults to the pinned Mumbai coordinates |
+| Network | Not required (no internet permission) |
+| Time zone | Times are always shown in IST |
+
+Tested on a physical device: NOT VERIFIED.
+
+## Install
+
+Download `GeminidsLive.apk` from [Releases](https://github.com/RoXoR98/GeminidsLive/releases) once the build has attached it (pushing a `v*` tag publishes a release), then allow installation from that source. It is a debug-signed build, so you may need to uninstall an older copy before updating, which erases the sighting log.
+
+## Permissions and Data
+
+| Permission | Why |
+| :--- | :--- |
+| Fine / coarse location | Optional live GPS position |
+| Vibrate | Alignment haptic |
+
+Sightings are stored on the device. Android backup is enabled, so they may be included in your device backup.
+
+## Known Issues
+
+- The forecast is fixed to the 13–14 December 2026 peak.
+- "Live Now" more than 48 hours from that peak uses a simulated activity level, so the meteor rates shown are not real.
+- Rates are model estimates from radiant altitude and Bortle class; moonlight and weather are not calculated.
+- Sensors and GPS are not paused when the app goes to the background.
+- Magnetic declination is not corrected.
 
 ## Build From Source
 
@@ -80,10 +114,14 @@ GeminidsLive/
 ├── build.gradle.kts
 ├── gradle.properties
 ├── settings.gradle.kts
+├── CHANGELOG.md
+├── THIRD_PARTY_NOTICES.md
 ├── LICENSE
 └── README.md
 ```
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+Copyright (c) 2026 RoXoR98. All rights reserved — see [LICENSE](LICENSE) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+Contact: 375729423+RoXoR98@users.noreply.github.com
